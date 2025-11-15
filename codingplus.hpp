@@ -97,3 +97,12 @@ typedef Option<u16>     u16Option;
 typedef Option<u32>     u32Option;
 typedef Option<u64>     u64Option;
 
+template<typename T1, typename T2>
+fn pair_first(std::pair<T1, T2> a) {
+    return a.first;
+}
+template<typename T1, typename T2>
+fn pair_second(std::pair<T1, T2> a) {
+    return a.second;
+}
+
