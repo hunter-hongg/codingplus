@@ -1,0 +1,95 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_OUTPUT_EXCMD	mixed	/number, pattern, mixed, or combineV2/
+!_TAG_OUTPUT_FILESEP	slash	/slash or backslash/
+!_TAG_OUTPUT_MODE	u-ctags	/u-ctags or e-ctags/
+!_TAG_PATTERN_LENGTH_LIMIT	96	/0 for no limit/
+!_TAG_PROC_CWD	/home/coding/codingplus/	//
+!_TAG_PROGRAM_AUTHOR	Universal Ctags Team	//
+!_TAG_PROGRAM_NAME	Universal Ctags	/Derived from Exuberant Ctags/
+!_TAG_PROGRAM_URL	https://ctags.io/	/official site/
+!_TAG_PROGRAM_VERSION	5.9.0	//
+Err	codingplus.hpp	/^        Err,$/;"	e	enum:Result::State
+None	codingplus.hpp	/^        None,$/;"	e	enum:Option::State
+Ok	codingplus.hpp	/^        Ok,$/;"	e	enum:Result::State
+Option	codingplus.hpp	/^    Option() {$/;"	f	struct:Option
+Option	codingplus.hpp	/^    Option(T val) {$/;"	f	struct:Option
+Option	codingplus.hpp	/^struct Option {$/;"	s
+PANIC	codingplus.hpp	/^#define PANIC /;"	d
+PANIC_DIE	codingplus.hpp	/^#define PANIC_DIE /;"	d
+Panic	codingplus.hpp	/^    Panic() : TemplateErr() {}$/;"	f	struct:Panic
+Panic	codingplus.hpp	/^    Panic(String msg) : TemplateErr(msg) {}$/;"	f	struct:Panic
+Panic	codingplus.hpp	/^struct Panic: public TemplateErr {$/;"	s
+RUNTIME_ERR	codingplus.hpp	/^#define RUNTIME_ERR /;"	d
+Result	codingplus.hpp	/^    Result(E err_val) {$/;"	f	struct:Result
+Result	codingplus.hpp	/^    Result(T ok_val) {$/;"	f	struct:Result
+Result	codingplus.hpp	/^struct Result {$/;"	s
+RuntimeErr	codingplus.hpp	/^    RuntimeErr():TemplateErr() {}$/;"	f	struct:RuntimeErr
+RuntimeErr	codingplus.hpp	/^    RuntimeErr(String msg): TemplateErr(msg) {}$/;"	f	struct:RuntimeErr
+RuntimeErr	codingplus.hpp	/^struct RuntimeErr: public TemplateErr {$/;"	s
+Some	codingplus.hpp	/^        Some,$/;"	e	enum:Option::State
+State	codingplus.hpp	/^    enum class State {$/;"	g	struct:Option
+State	codingplus.hpp	/^    enum class State {$/;"	g	struct:Result
+String	codingplus.hpp	/^using String  = std::string;$/;"	t	typeref:typename:std::string
+TRY	codingplus.hpp	/^#define TRY /;"	d
+TemplateErr	codingplus.hpp	/^    TemplateErr() {$/;"	f	struct:TemplateErr
+TemplateErr	codingplus.hpp	/^    TemplateErr(String msg1) {$/;"	f	struct:TemplateErr
+TemplateErr	codingplus.hpp	/^struct TemplateErr {$/;"	s
+WString	codingplus.hpp	/^using WString = std::wstring;$/;"	t	typeref:typename:std::wstring
+errval	codingplus.hpp	/^    E errval;$/;"	m	struct:Result	typeref:typename:E
+fn	codingplus.hpp	/^#define fn /;"	d
+i16	codingplus.hpp	/^typedef int16_t   i16;$/;"	t	typeref:typename:int16_t
+i16Option	codingplus.hpp	/^typedef Option<i16>     i16Option;$/;"	t	typeref:typename:Option<i16>
+i16Result	codingplus.hpp	/^typedef Result<i16, String>    i16Result;$/;"	t	typeref:typename:Result<i16,String>
+i32	codingplus.hpp	/^typedef int32_t   i32;$/;"	t	typeref:typename:int32_t
+i32Option	codingplus.hpp	/^typedef Option<i32>     i32Option;$/;"	t	typeref:typename:Option<i32>
+i32Result	codingplus.hpp	/^typedef Result<i32, String>    i32Result;$/;"	t	typeref:typename:Result<i32,String>
+i64	codingplus.hpp	/^typedef int64_t   i64;$/;"	t	typeref:typename:int64_t
+i64Option	codingplus.hpp	/^typedef Option<i64>     i64Option;$/;"	t	typeref:typename:Option<i64>
+i64Result	codingplus.hpp	/^typedef Result<i64, String>    i64Result;$/;"	t	typeref:typename:Result<i64,String>
+i8	codingplus.hpp	/^typedef int8_t    i8;$/;"	t	typeref:typename:int8_t
+i8Option	codingplus.hpp	/^typedef Option<i8>      i8Option;$/;"	t	typeref:typename:Option<i8>
+i8Result	codingplus.hpp	/^typedef Result<i8,  String>    i8Result;$/;"	t	typeref:typename:Result<i8,String>
+is_err	codingplus.hpp	/^    bool is_err() {$/;"	f	struct:Result	typeref:typename:bool
+is_none	codingplus.hpp	/^    bool is_none() {$/;"	f	struct:Option	typeref:typename:bool
+is_ok	codingplus.hpp	/^    bool is_ok() {$/;"	f	struct:Result	typeref:typename:bool
+is_some	codingplus.hpp	/^    bool is_some() {$/;"	f	struct:Option	typeref:typename:bool
+let	codingplus.hpp	/^#define let /;"	d
+main	codingplus.cpp	/^int main() {$/;"	f	typeref:typename:int
+mkpair	codingplus.hpp	/^static fn mkpair(T1 a, T2 b) -> std::pair<T1, T2> {$/;"	f	typeref:typename:fn
+msg	codingplus.hpp	/^    String msg;$/;"	m	struct:TemplateErr	typeref:typename:String
+mut	codingplus.hpp	/^#define mut /;"	d
+okval	codingplus.hpp	/^    T okval;$/;"	m	struct:Result	typeref:typename:T
+pair_first	codingplus.hpp	/^static fn pair_first(std::pair<T1, T2> a) {$/;"	f	typeref:typename:fn
+pair_second	codingplus.hpp	/^static fn pair_second(std::pair<T1, T2> a) {$/;"	f	typeref:typename:fn
+panic	codingplus.hpp	/^static fn panic() -> void {$/;"	f	typeref:typename:fn
+panic	codingplus.hpp	/^static fn panic(String msg) -> void {$/;"	f	typeref:typename:fn
+state	codingplus.hpp	/^    } state;$/;"	m	struct:Option	typeref:enum:Option::State
+state	codingplus.hpp	/^    } state;$/;"	m	struct:Result	typeref:enum:Result::State
+type	codingplus.hpp	/^#define type /;"	d
+u16	codingplus.hpp	/^typedef uint16_t  u16;$/;"	t	typeref:typename:uint16_t
+u16Option	codingplus.hpp	/^typedef Option<u16>     u16Option;$/;"	t	typeref:typename:Option<u16>
+u16Result	codingplus.hpp	/^typedef Result<u16, String>    u16Result;$/;"	t	typeref:typename:Result<u16,String>
+u32	codingplus.hpp	/^typedef uint32_t  u32;$/;"	t	typeref:typename:uint32_t
+u32Option	codingplus.hpp	/^typedef Option<u32>     u32Option;$/;"	t	typeref:typename:Option<u32>
+u32Result	codingplus.hpp	/^typedef Result<u32, String>    u32Result;$/;"	t	typeref:typename:Result<u32,String>
+u64	codingplus.hpp	/^typedef uint64_t  u64;$/;"	t	typeref:typename:uint64_t
+u64Option	codingplus.hpp	/^typedef Option<u64>     u64Option;$/;"	t	typeref:typename:Option<u64>
+u64Result	codingplus.hpp	/^typedef Result<u64, String>    u64Result;$/;"	t	typeref:typename:Result<u64,String>
+u8	codingplus.hpp	/^typedef uint8_t   u8;$/;"	t	typeref:typename:uint8_t
+u8Option	codingplus.hpp	/^typedef Option<u8>      u8Option;$/;"	t	typeref:typename:Option<u8>
+u8Result	codingplus.hpp	/^typedef Result<u8,  String>    u8Result;$/;"	t	typeref:typename:Result<u8,String>
+unwrap	codingplus.hpp	/^    T unwrap() {$/;"	f	struct:Option	typeref:typename:T
+unwrap	codingplus.hpp	/^    T unwrap() {$/;"	f	struct:Result	typeref:typename:T
+unwrap_err	codingplus.hpp	/^    E unwrap_err() {$/;"	f	struct:Result	typeref:typename:E
+unwrap_err_or	codingplus.hpp	/^    unwraperror_t unwrap_err_or(E default_) {$/;"	f	struct:Result	typeref:typename:unwraperror_t
+unwrap_or	codingplus.hpp	/^    unwrapor_t unwrap_or(T default_) {$/;"	f	struct:Option	typeref:typename:unwrapor_t
+unwrap_or	codingplus.hpp	/^    unwrapor_t unwrap_or(T default_) {$/;"	f	struct:Result	typeref:typename:unwrapor_t
+unwraperror_t	codingplus.hpp	/^    using unwraperror_t = std::pair<E, i8>;$/;"	t	struct:Result	typeref:typename:std::pair<E,i8>
+unwrapor_t	codingplus.hpp	/^    using unwrapor_t    = std::pair<T, i8>;$/;"	t	struct:Result	typeref:typename:std::pair<T,i8>
+unwrapor_t	codingplus.hpp	/^    using unwrapor_t = std::pair<T, i8>;$/;"	t	struct:Option	typeref:typename:std::pair<T,i8>
+value	codingplus.hpp	/^    T value;$/;"	m	struct:Option	typeref:typename:T
+what	codingplus.hpp	/^    String what() {$/;"	f	struct:TemplateErr	typeref:typename:String
+安装方法	README.md	/^## 安装方法$/;"	s	chapter:说明文档
+概述	README.md	/^## 概述$/;"	s	chapter:说明文档
+说明文档	README.md	/^# 说明文档$/;"	c

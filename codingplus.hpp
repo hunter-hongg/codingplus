@@ -1,7 +1,8 @@
 #pragma once
+#include <exception>
+#include <iostream>
+#include <stdexcept>
 #include <stdint.h>
-#include <vector>
-#include <memory>
 #include <string>
 #include <utility>
 
@@ -42,10 +43,10 @@ public:
     Panic(String msg) : TemplateErr(msg) {}
 };
 
-fn panic() -> void {
+static fn panic() -> void {
     throw Panic();
 }
-fn panic(String msg) -> void {
+static fn panic(String msg) -> void {
     throw Panic(msg);
 }
 
@@ -98,11 +99,95 @@ typedef Option<u32>     u32Option;
 typedef Option<u64>     u64Option;
 
 template<typename T1, typename T2>
-fn pair_first(std::pair<T1, T2> a) {
+static fn pair_first(std::pair<T1, T2> a) {
     return a.first;
 }
 template<typename T1, typename T2>
-fn pair_second(std::pair<T1, T2> a) {
+static fn pair_second(std::pair<T1, T2> a) {
     return a.second;
 }
+template<typename T1, typename T2>
+static fn mkpair(T1 a, T2 b) -> std::pair<T1, T2> {
+    return std::make_pair(a, b);
+}
+
+template<typename T, typename E>
+struct Result {
+public:
+    using unwrapor_t    = std::pair<T, i8>;
+    using unwraperror_t = std::pair<E, i8>;
+    Result(T ok_val) {
+        okval = ok_val;
+        state = State::Ok;
+    }
+    Result(E err_val) {
+        errval = err_val;
+        state = State::Err;
+    }
+    bool is_ok() {
+        return state == State::Ok;
+    }
+    bool is_err() {
+        return state == State::Err;
+    }
+    T unwrap() {
+        if(state == State::Ok) {
+            return okval;
+        } else {
+            panic("对状态Err的Result调用unwrap()");
+        }
+    }
+    E unwrap_err() {
+        if(state == State::Err) {
+            return errval;
+        } else {
+            panic("对状态Ok的Result调用unwrap_err()");
+        }
+    }
+    unwrapor_t unwrap_or(T default_) {
+        if(state == State::Ok) {
+            return std::make_pair(okval,    static_cast<i8>(1));
+        } else {
+            return std::make_pair(default_, static_cast<i8>(0));
+        }
+    }
+    unwraperror_t unwrap_err_or(E default_) {
+        if(state == State::Err) {
+            return std::make_pair(errval,   static_cast<i8>(1));
+        } else {
+            return std::make_pair(default_, static_cast<i8>(0));
+        }
+    }
+protected:
+    enum class State {
+        Ok,
+        Err,
+    } state;
+    T okval;
+    E errval;
+};
+
+typedef Result<i8,  String>    i8Result;
+typedef Result<i16, String>    i16Result;
+typedef Result<i32, String>    i32Result;
+typedef Result<i64, String>    i64Result;
+typedef Result<u8,  String>    u8Result;
+typedef Result<u16, String>    u16Result;
+typedef Result<u32, String>    u32Result;
+typedef Result<u64, String>    u64Result;
+
+struct RuntimeErr: public TemplateErr {
+public:
+    RuntimeErr():TemplateErr() {}
+    RuntimeErr(String msg): TemplateErr(msg) {}
+};
+
+#define TRY           try
+#define RUNTIME_ERR   catch(RuntimeErr& e)
+#define PANIC         catch(Panic& e)
+#define PANIC_DIE     \
+    catch(Panic& err) { \
+        std::cout << "程序Panic错误! 错误信息: " << err.what() << std::endl; \
+        std::terminate(); \
+    }
 
